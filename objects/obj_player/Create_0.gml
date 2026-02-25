@@ -1,0 +1,325 @@
+estado = "parado"
+vel = 1
+direcao = 0
+vidas = 5
+destino = rm_tristeza1
+
+pode_avancar = true
+avancar = true
+forca_avanco = 1
+delay_avanco = 30
+dist_avanco = 10
+tempo_avanco = 0
+
+
+#region Troca Sentimento
+troca_sentimento = function()
+{
+    if (keyboard_check_pressed(ord("F")))
+    {
+        if (global.sentimento == "neutro" or global.sentimento == "raiva")
+        {
+            room_goto(global.destino)
+            global.sentimento = "tristeza"
+        }
+        else
+        {
+            room_goto(global.destino)
+            global.sentimento = "raiva"
+        }
+    }
+}
+#endregion
+
+
+#region Movimentação
+controla_player = function()
+{
+    var _tecla = direita - esquerda != 0 || baixo - cima != 0
+
+    dir = point_direction(0, 0, direita - esquerda, baixo - cima)
+
+    velh = lengthdir_x(vel * _tecla, dir)
+    velv = lengthdir_y(vel * _tecla, dir)
+
+    var _col = instance_place(x + velh, y, obj_colidenoanao);
+
+    if (_col != noone && _col.bloqueado)
+    {
+        while (true)
+        {
+            var _stepCol = instance_place(x + sign(velh), y, obj_colidenoanao);
+
+            if (_stepCol == noone || !_stepCol.bloqueado)
+            {
+                x += sign(velh);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        velh = 0;
+    }
+
+    x += velh;
+
+    var _col = instance_place(x, y + velv, obj_colidenoanao);
+
+    if (_col != noone && _col.bloqueado)
+    {
+        while (true)
+        {
+            var _stepCol = instance_place(x, y + sign(velv), obj_colidenoanao);
+
+            if (_stepCol == noone || !_stepCol.bloqueado)
+            {
+                y += sign(velv);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        velv = 0;
+    }
+
+    y += velv;
+}
+
+/*
+if (place_meeting(x + velh, y, obj_colidenoanao))
+{
+    while (!place_meeting(x + sign(velh), y, obj_colidenoanao))
+    {
+        x += sign(velh)
+    }
+    velh = 0
+}
+x += velh
+
+if (place_meeting(x, y + velv, obj_colidenoanao))
+{
+    while (!place_meeting(x, y + sign(velv), obj_colidenoanao))
+    {
+        x += sign(velv)
+    }
+    velv = 0
+}
+y += velv
+}
+*/
+#endregion
+
+#region Colisão do Avanço
+move_com_colisao = function(_velh, _velv)
+{
+    var _col = instance_place(x + _velh, y, obj_colidenoanao);
+
+    if (_col != noone && _col.bloqueado)
+    {
+        while (true)
+        {
+            var _stepCol = instance_place(x + sign(_velh), y, obj_colidenoanao);
+
+            if (_stepCol == noone || !_stepCol.bloqueado)
+                x += sign(_velh);
+            else
+                break;
+        }
+
+        _velh = 0;
+    }
+
+    x += _velh;
+
+    var _col = instance_place(x, y + _velv, obj_colidenoanao);
+
+    if (_col != noone && _col.bloqueado)
+    {
+        while (true)
+        {
+            var _stepCol = instance_place(x, y + sign(_velv), obj_colidenoanao);
+
+            if (_stepCol == noone || !_stepCol.bloqueado)
+                y += sign(_velv);
+            else
+                break;
+        }
+
+        _velv = 0;
+    }
+
+    y += _velv;
+}
+#endregion
+
+#region Desenha HP
+desenha_icone = function(_sprite = spr_vida_gui, _quantidade, y, _x_scale, _y_scale)
+{
+    var _gui_height = display_get_gui_height()
+    var _x_sprite = 50
+
+    repeat(_quantidade)
+    {
+        draw_sprite_ext(_sprite, 0, _x_sprite, y, _x_scale, _y_scale, 0, c_white, 1)
+        _x_sprite += 40
+    }
+}
+#endregion
+
+#region State Machine
+state_machine = function()
+{
+    switch (estado)
+    {
+        case "movendo":
+        {
+            var _movx = direita - esquerda;
+            var _movy = baixo - cima;
+
+            if (_movx != 0 || _movy != 0)
+            {
+                direcao = point_direction(0, 0, _movx, _movy) div 90;
+            }
+
+            var _sprite = spr_player_baixo
+
+            switch (direcao)
+            {
+                case 0: _sprite = spr_player_correndo_direita; break;
+                case 1: _sprite = spr_player_correndo_cima; break;
+                case 2: _sprite = spr_player_correndo_esquerda; break;
+                case 3: _sprite = spr_player_correndo_baixo; break;
+            }
+
+            sprite_index = _sprite
+
+            // image_index = 0
+
+            if (!esquerda and !direita and !cima and !baixo && estado != "atacando")
+            {
+                estado = "parado"
+            }
+
+            if (ataque)
+            {
+                instance_create_layer(x, y, layer, obj_espadada)
+                estado = "atacando"
+                image_index = 0
+            }
+
+            if (avanco and pode_avancar and avancar)
+			{
+				alarm[0] = delay_avanco
+				pode_avancar = false
+                velv = 0
+                velh = 0
+				avanco_dir = point_direction(x, y, mouse_x, mouse_y)
+                estado = "avancando"
+				image_index = 1
+			
+            }
+        }
+        break
+
+
+        case "parado":
+        {
+            var _sprite = spr_player_baixo
+
+            switch (direcao)
+            {
+                case 0: _sprite = spr_player_direita; break;
+                case 1: _sprite = spr_player_cima; break;
+                case 2: _sprite = spr_player_esquerda; break;
+                case 3: _sprite = spr_player_baixo; break;
+            }
+
+            sprite_index = _sprite
+
+            // image_index = 0
+
+            if (esquerda or direita or cima or baixo && estado != "atacando")
+            {
+                estado = "movendo"
+            }
+
+            if (ataque)
+            {
+                estado = "atacando"
+				instance_create_layer(x, y, layer, obj_espadada)
+                image_index = 0
+            }
+
+            if (avanco and pode_avancar and avancar)
+			{
+				alarm[0] = delay_avanco
+				pode_avancar = false
+                velv = 0
+                velh = 0
+                estado = "avancando"
+				avanco_dir = point_direction(x, y, mouse_x, mouse_y)
+				image_index = 1
+				
+            }
+        }
+        break
+
+
+        case "atacando":
+        {
+            velv = 0
+            velh = 0
+
+            var _sprite = spr_ataque_baixo
+
+            switch (direcao)
+            {
+                case 0: _sprite = spr_ataque_direita; break;
+                case 1: _sprite = spr_ataque_cima; break;
+                case 2: _sprite = spr_ataque_esquerda; break;
+                case 3: _sprite = spr_ataque_baixo; break;
+            }
+
+            sprite_index = _sprite
+
+            if (image_index >= image_number - 2)
+            {
+                estado = "parado"
+            }
+        }
+        break;
+
+
+        case "avancando":
+        {
+            velh = lengthdir_x(forca_avanco, avanco_dir)
+            velv = lengthdir_y(forca_avanco, avanco_dir)
+
+			var _sprite = spr_player_avancando_baixo
+
+            switch (avanco_dir div 90)
+            {
+                case 0: _sprite = spr_player_avancando_direita; break;
+                case 1: _sprite = spr_player_avancando_cima; break;
+                case 2: _sprite = spr_player_avancando_esquerda; break;
+                case 3: _sprite = spr_player_avancando_baixo; break;
+            }
+
+            sprite_index = _sprite
+			tempo_avanco ++
+			if (tempo_avanco >= dist_avanco)
+			{
+				tempo_avanco = 0
+				estado = "parado"
+				
+			}
+
+			move_com_colisao(velh, velv)
+        }
+    }
+}
+#endregion
