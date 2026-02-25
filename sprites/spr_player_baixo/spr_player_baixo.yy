@@ -24,7 +24,7 @@
   ],
   "name":"spr_player_baixo",
   "nineSlice":null,
-  "origin":4,
+  "origin":7,
   "parent":{
     "name":"Parado",
     "path":"folders/Sprites/Player/Parado.yy",
@@ -80,7 +80,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":8,
-    "yorigin":8,
+    "yorigin":17,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

@@ -25,7 +25,7 @@
   ],
   "name":"spr_player_avancando_direita",
   "nineSlice":null,
-  "origin":4,
+  "origin":7,
   "parent":{
     "name":"Avançando",
     "path":"folders/Sprites/Player/Avançando.yy",
@@ -84,7 +84,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":8,
-    "yorigin":8,
+    "yorigin":17,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

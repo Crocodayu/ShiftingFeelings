@@ -8,12 +8,12 @@
     "TileSerialiseData":[],
   },
   "name":"ts_tristeza",
-  "out_columns":13,
+  "out_columns":14,
   "out_tilehborder":2,
   "out_tilevborder":2,
   "parent":{
-    "name":"grupo1",
-    "path":"folders/Conjuntos de tiles/grupo1.yy",
+    "name":"Tristeza",
+    "path":"folders/Conjuntos de tiles/Tristeza.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -34,5 +34,5 @@
   "tileWidth":16,
   "tilexoff":0,
   "tileyoff":0,
-  "tile_count":176,
+  "tile_count":207,
 }

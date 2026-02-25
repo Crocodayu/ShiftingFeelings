@@ -11,6 +11,9 @@ delay_avanco = 30
 dist_avanco = 10
 tempo_avanco = 0
 
+tempo_no_abismo = 0
+limite_abismo = 20
+
 
 #region Troca Sentimento
 troca_sentimento = function()
@@ -30,7 +33,6 @@ troca_sentimento = function()
     }
 }
 #endregion
-
 
 #region Movimentação
 controla_player = function()
@@ -132,11 +134,28 @@ move_com_colisao = function(_velh, _velv)
 
         _velh = 0;
     }
-
+	var _abismo = instance_place(x + _velh, y, obj_abismo);
+	
+	if (_abismo != noone && estado != "avancando")
+	{
+	    tempo_no_abismo += 1;
+	
+	    if (tempo_no_abismo >= limite_abismo)
+	    {
+	        estado = "caindo";
+	    }
+	
+	    _velh = 0;
+	}
+	else
+	{
+	    tempo_no_abismo = 0;
+}
     x += _velh;
 
     var _col = instance_place(x, y + _velv, obj_colidenoanao);
-
+	var _abismo = instance_place(x + _velh, y, obj_abismo);
+	
     if (_col != noone && _col.bloqueado)
     {
         while (true)
@@ -151,9 +170,26 @@ move_com_colisao = function(_velh, _velv)
 
         _velv = 0;
     }
-
+	var _abismo = instance_place(x, y + _velv, obj_abismo);
+	
+	if (_abismo != noone && estado != "avancando")
+	{
+	    tempo_no_abismo += 1;
+	
+	    if (tempo_no_abismo >= limite_abismo)
+	    {
+	        estado = "caindo";
+	    }
+	
+	    _velv = 0;
+	}
+	else
+	{
+	    tempo_no_abismo = 0;
+	}
     y += _velv;
 }
+
 #endregion
 
 #region Desenha HP
