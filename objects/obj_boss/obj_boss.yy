@@ -10,8 +10,8 @@
   "name":"obj_boss",
   "overriddenProperties":[],
   "parent":{
-    "name":"Inimigos",
-    "path":"folders/Objetos/Inimigos.yy",
+    "name":"Boss",
+    "path":"folders/Objetos/Inimigos/Boss.yy",
   },
   "parentObjectId":null,
   "persistent":false,

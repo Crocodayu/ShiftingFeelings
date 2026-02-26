@@ -14,7 +14,10 @@
     "name":"Player",
     "path":"folders/Objetos/Player.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_papai_move",
+    "path":"objects/obj_papai_move/obj_papai_move.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

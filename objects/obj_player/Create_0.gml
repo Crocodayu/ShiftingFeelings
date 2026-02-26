@@ -1,8 +1,13 @@
+event_inherited()
+
 estado = "parado"
 vel = 1
 direcao = 0
-vidas = 5
+vidas = 500
 destino = rm_tristeza1
+
+tempo_caindo = 0
+terminou_de_cair = 120
 
 pode_avancar = true
 avancar = true
@@ -385,17 +390,25 @@ state_machine = function()
 		{
 			velh = 0
 			velv = 0
+			tempo_caindo ++
+			image_angle += 3
+			image_xscale = lerp(image_xscale, 0, 0.01)
+			image_yscale = lerp(image_yscale, 0, 0.01)
+			image_alpha = lerp(image_alpha, 0, 0.02)
 			
-			sprite_index = spr_player_baixo
-			
-		    if (image_index >= image_number - 1)
+		    if (tempo_caindo >= terminou_de_cair)
 		    {
 		        perde_vida()
 		        x = ponto_seguro_x
 		        y = ponto_seguro_y
 		        estado = "parado"
+				tempo_caindo = 0
+				image_angle = 0
+				image_xscale = 1
+				image_yscale = 1
+				image_alpha = 1
 		    }
-		}
 }
+	}
 }
 #endregion

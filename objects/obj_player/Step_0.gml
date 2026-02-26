@@ -15,7 +15,7 @@ if (estado == "movendo" or estado == "parado")
     move_com_colisao(velh, velv);
 }
 
-if (!place_meeting(x, y, obj_abismo))
+if (!place_meeting(x, y, obj_abismo) and estado != "caindo")
 {
 	ponto_seguro_x = x
 	ponto_seguro_y = y 
@@ -35,5 +35,7 @@ else
         tempo_no_abismo = 0;
 }
 
-show_debug_message(timer_invencivel)
 timer_invencivel --
+
+
+
