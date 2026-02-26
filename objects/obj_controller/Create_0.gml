@@ -5,4 +5,3 @@ global.bloqueado_porta4 = true
 global.bloqueado_porta5 = true
 global.bloqueado_porta6 = true
 
-vignette_strength = 0.5;

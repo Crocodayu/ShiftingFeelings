@@ -1,1 +1,0 @@
-layer_set_fx(layer, "Filter - Vignette");
