@@ -1,3 +1,5 @@
+
+
 var _cam = view_camera[0]
 
 var _camx = camera_get_view_x(_cam)

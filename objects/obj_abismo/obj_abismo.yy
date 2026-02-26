@@ -27,7 +27,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_abismo",
+    "path":"sprites/spr_abismo/spr_abismo.yy",
+  },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

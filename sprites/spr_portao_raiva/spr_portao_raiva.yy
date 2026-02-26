@@ -27,7 +27,7 @@
   "origin":4,
   "parent":{
     "name":"Obstáculos",
-    "path":"folders/Sprites/Obstáculos.yy",
+    "path":"folders/Sprites/Outros/Obstáculos.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

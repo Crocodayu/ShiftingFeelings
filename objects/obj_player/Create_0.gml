@@ -6,13 +6,19 @@ destino = rm_tristeza1
 
 pode_avancar = true
 avancar = true
-forca_avanco = 1
+forca_avanco = 5
 delay_avanco = 30
 dist_avanco = 10
 tempo_avanco = 0
 
 tempo_no_abismo = 0
 limite_abismo = 20
+
+timer_invencivel = 0
+tempo_invencivel = 30
+
+ponto_seguro_x = x
+ponto_seguro_y = y
 
 
 #region Troca Sentimento
@@ -37,6 +43,8 @@ troca_sentimento = function()
 #region Movimentação
 controla_player = function()
 {
+
+	
     var _tecla = direita - esquerda != 0 || baixo - cima != 0
 
     dir = point_direction(0, 0, direita - esquerda, baixo - cima)
@@ -65,7 +73,7 @@ controla_player = function()
         velh = 0;
     }
 
-    x += velh;
+ 
 
     var _col = instance_place(x, y + velv, obj_colidenoanao);
 
@@ -88,7 +96,7 @@ controla_player = function()
         velv = 0;
     }
 
-    y += velv;
+
 }
 
 /*
@@ -131,30 +139,12 @@ move_com_colisao = function(_velh, _velv)
             else
                 break;
         }
+		_velh = 0
 
-        _velh = 0;
     }
-	var _abismo = instance_place(x + _velh, y, obj_abismo);
-	
-	if (_abismo != noone && estado != "avancando")
-	{
-	    tempo_no_abismo += 1;
-	
-	    if (tempo_no_abismo >= limite_abismo)
-	    {
-	        estado = "caindo";
-	    }
-	
-	    _velh = 0;
-	}
-	else
-	{
-	    tempo_no_abismo = 0;
-}
     x += _velh;
 
     var _col = instance_place(x, y + _velv, obj_colidenoanao);
-	var _abismo = instance_place(x + _velh, y, obj_abismo);
 	
     if (_col != noone && _col.bloqueado)
     {
@@ -190,10 +180,11 @@ move_com_colisao = function(_velh, _velv)
     y += _velv;
 }
 
+
 #endregion
 
 #region Desenha HP
-desenha_icone = function(_sprite = spr_vida_gui, _quantidade, y, _x_scale, _y_scale)
+desenha_icone = function(_sprite = spr_gota, _quantidade, y, _x_scale, _y_scale)
 {
     var _gui_height = display_get_gui_height()
     var _x_sprite = 50
@@ -203,6 +194,27 @@ desenha_icone = function(_sprite = spr_vida_gui, _quantidade, y, _x_scale, _y_sc
         draw_sprite_ext(_sprite, 0, _x_sprite, y, _x_scale, _y_scale, 0, c_white, 1)
         _x_sprite += 40
     }
+}
+#endregion
+
+#region Perde Vida
+perde_vida = function()
+{
+	
+	if (timer_invencivel > 0) return
+	
+	if (vidas > 1)
+	{	
+		vidas --	
+		
+		timer_invencivel = tempo_invencivel
+		
+	}
+	else
+	{
+		instance_destroy(obj_camera)
+		instance_destroy()
+	}
 }
 #endregion
 
@@ -353,9 +365,37 @@ state_machine = function()
 				estado = "parado"
 				
 			}
+			if (forca_avanco <= 0)
+			{
+			    if (place_meeting(x, y, obj_abismo))
+			    {
+			        estado = "caindo"
+			    }
+			    else
+			    {
+			        estado = "parado"
+			    }
+			}
 
 			move_com_colisao(velh, velv)
         }
-    }
+		break;
+		
+		case "caindo":
+		{
+			velh = 0
+			velv = 0
+			
+			sprite_index = spr_player_baixo
+			
+		    if (image_index >= image_number - 1)
+		    {
+		        perde_vida()
+		        x = ponto_seguro_x
+		        y = ponto_seguro_y
+		        estado = "parado"
+		    }
+		}
+}
 }
 #endregion
