@@ -6,7 +6,7 @@ velv = 0
 estado = "parado"
 vel = 1
 direcao = 0
-vidas = 500
+vidas = 5
 destino = rm_tristeza1
 
 tempo_caindo = 0
@@ -414,7 +414,11 @@ state_machine = function()
 				image_yscale = 1
 				image_alpha = 1
 		    }
-}
+		}
+		break;
+				
+			}
+		}
 	}
 }
 #endregion

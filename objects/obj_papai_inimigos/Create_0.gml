@@ -13,6 +13,15 @@ tomei_dano = 0
 
 eu = object_index
 
+if (!variable_instance_exists(self, "id_inimigo"))
+{
+    id_inimigo = string(room) + "_" + string(x) + "_" + string(y);
+}
+
+if (ds_map_exists(global.inimigos_mortos, id_inimigo))
+{
+    instance_destroy();
+}
 
 #region Move Com Colisão
 move_com_colisao = function(_velh, _velv)

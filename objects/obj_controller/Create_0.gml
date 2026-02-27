@@ -10,3 +10,6 @@ if (!variable_global_exists("pedestais_ativados"))
     global.pedestais_ativados = ds_map_create();
 }
 
+global.checkpoint_room = rm_neutro1;
+global.checkpoint_x = 280;
+global.checkpoint_y = 380;

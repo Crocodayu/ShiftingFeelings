@@ -3,6 +3,8 @@ vidas = 3;
 timer_invencivel = 0;
 tempo_invencivel = 20;
 
+
+
 knockback_forca = 2;
 knockback_x = 0;
 knockback_y = 0;
@@ -11,7 +13,6 @@ hit_flash = 0;
 
 tomei_dano = 0
 
-eu = object_index
 
 
 #region Move Com Colisão
@@ -75,10 +76,24 @@ perde_vida = function(_dir_origem)
 		knockback_y = lengthdir_y(knockback_forca, _dir);
 	}
 	
-    if (vidas <= 0)
+    if (vidas < 1)
     {
-		instance_destroy(obj_camera)
-		instance_destroy();
-    }
+		if (estado != "caindo")
+		{
+			estado = "morrendo"
+		}
+		else
+		{
+			ds_map_clear(global.inimigos_mortos);
+			ds_map_clear(global.portoes_abertos);
+
+			ds_map_copy(global.inimigos_mortos, global.save_inimigos_mortos);
+			ds_map_copy(global.portoes_abertos, global.save_portoes_abertos) 
+			instance_destroy(obj_camera)
+			instance_destroy()
+			layer_sequence_create("Sequence", camera_get_view_x(view_camera[0]), camera_get_view_y(view_camera[0]), sq_muda_room_destino)
+			global.destino = rm_game_over
+		}
+	}
 }
 #endregion

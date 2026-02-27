@@ -1,14 +1,6 @@
 event_inherited()
 
-if (!variable_instance_exists(self, "id_inimigo"))
-{
-    id_inimigo = string(room) + "_" + string(x) + "_" + string(y);
-}
 
-if (ds_map_exists(global.inimigos_mortos, id_inimigo))
-{
-    instance_destroy();
-}
 estado = "parado"
 vidas = 2
 vel = 0
@@ -33,12 +25,12 @@ timer_ataque = 0
 tempo_cooldown = 55
 timer_cooldown = 0
 
-player = obj_player
+
 
 #region State Machine
 state_machine = function()
 {
-	var _dist = point_distance(x, y, player.x, player.y)	
+	var _dist = point_distance(x, y, obj_player.x, obj_player.y)	
 switch (estado)
 {
 	
@@ -48,7 +40,7 @@ switch (estado)
 		{
 			case 0: sprite_index = spr_mago_direita; break;
 			case 1: sprite_index = spr_mago_cima; break;
-			case 2: sprite_index = psr_mago_esquerda; break;
+			case 2: sprite_index = spr_mago_esquerda; break;
 			case 3: sprite_index = spr_mago_baixo; break;
 		}
         if (_dist <= distancia_fuga)
@@ -73,7 +65,7 @@ switch (estado)
 
 	    if (timer_ataque >= tempo_ataque)
 	    {
-	        var _dir = point_direction(x, y, player.x, player.y)
+	        var _dir = point_direction(x, y, obj_player.x, obj_player.y)
 	        var _proj = instance_create_layer(x, y, layer, obj_projetil_mago)
 			direcao_ataque = _dir div 90
 			switch (direcao_ataque)
@@ -113,9 +105,9 @@ switch (estado)
 	
 	case "fugindo":
 	{
-	    var _dist = point_distance(x, y, player.x, player.y);
+	    var _dist = point_distance(x, y, obj_player.x, obj_player.y);
 	
-		var _dir_oposto = point_direction(player.x, player.y, x, y);
+		var _dir_oposto = point_direction(obj_player.x, obj_player.y, x, y);
 	
 	    if (timer_fuga <= 0)
 	    {
@@ -138,7 +130,7 @@ switch (estado)
 	    {
 	        case 0: sprite_index = spr_mago_direita; break;
 	        case 1: sprite_index = spr_mago_cima; break;
-	        case 2: sprite_index = psr_mago_esquerda; break;
+	        case 2: sprite_index = spr_mago_esquerda; break;
 	        case 3: sprite_index = spr_mago_baixo; break;
 	    }
 	    move_com_colisao(lengthdir_x(vel, dir_fuga), lengthdir_y(vel, dir_fuga))

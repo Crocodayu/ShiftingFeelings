@@ -6,6 +6,7 @@ baixo		= keyboard_check(ord("S")) or keyboard_check(vk_down)
 cima		= keyboard_check(ord("W")) or keyboard_check(vk_up)
 ataque		= mouse_check_button_pressed(mb_left)
 avanco		= keyboard_check_pressed(vk_space)
+interagir	= keyboard_check_pressed(ord("E"))
 
 
 troca_sentimento();
@@ -45,7 +46,20 @@ else
         tempo_no_abismo = 0;
 }
 
-timer_invencivel --
+if (timer_invencivel > 0)
+{
+	timer_invencivel --	
+}
+
+if (interagir)
+{
+	var _dist = point_distance(x, y, obj_pilha_de_feno.x, obj_pilha_de_feno.y);
+
+	if (_dist <= 24) 
+    {
+        obj_pilha_de_feno.salva_jogo(); 
+	}
+}
 
 desgrudar_do_mapa()
 
