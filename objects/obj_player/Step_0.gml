@@ -1,3 +1,5 @@
+event_inherited()
+
 direita		= keyboard_check(ord("D")) or keyboard_check(vk_right)
 esquerda	= keyboard_check(ord("A")) or keyboard_check(vk_left)
 baixo		= keyboard_check(ord("S")) or keyboard_check(vk_down)
@@ -9,9 +11,17 @@ avanco		= keyboard_check_pressed(vk_space)
 troca_sentimento();
 state_machine();
 
+
+
 if (estado == "movendo" or estado == "parado")
 {
     controla_player();
+	if (estado != "avancando")
+	{
+		if (place_meeting(x + velh, y, obj_mago)) velh= 0
+
+		if (place_meeting(x, y + velv, obj_mago)) velv = 0
+	}
     move_com_colisao(velh, velv);
 }
 
@@ -37,5 +47,5 @@ else
 
 timer_invencivel --
 
-
+desgrudar_do_mapa()
 

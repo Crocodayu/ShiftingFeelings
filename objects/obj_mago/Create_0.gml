@@ -1,7 +1,17 @@
 event_inherited()
+
+if (!variable_instance_exists(self, "id_inimigo"))
+{
+    id_inimigo = string(room) + "_" + string(x) + "_" + string(y);
+}
+
+if (ds_map_exists(global.inimigos_mortos, id_inimigo))
+{
+    instance_destroy();
+}
 estado = "parado"
 vidas = 2
-vel = 0.5
+vel = 0
 
 dir_fuga = 0;
 timer_fuga = 0;
@@ -164,6 +174,7 @@ switch (estado)
 #endregion
 
 #region	Morrendo
+/*
 morrendo = function()
 {
 	
@@ -180,4 +191,5 @@ morrendo = function()
 		instance_destroy()	
 	}
 }
+*/
 #endregion

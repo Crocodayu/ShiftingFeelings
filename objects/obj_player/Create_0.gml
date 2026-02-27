@@ -1,5 +1,8 @@
 event_inherited()
 
+velh = 0
+velv = 0
+
 estado = "parado"
 vel = 1
 direcao = 0
@@ -31,15 +34,15 @@ troca_sentimento = function()
 {
     if (keyboard_check_pressed(ord("F")))
     {
-        if (global.sentimento == "neutro" or global.sentimento == "raiva")
+        if (global.sentimento == "neutro" or global.sentimento == "tristeza")
         {
             room_goto(global.destino)
-            global.sentimento = "tristeza"
+            global.sentimento = "raiva"
         }
         else
         {
             room_goto(global.destino)
-            global.sentimento = "raiva"
+            global.sentimento = "tristeza"
         }
     }
 }
@@ -203,7 +206,9 @@ desenha_icone = function(_sprite = spr_gota, _quantidade, y, _x_scale, _y_scale)
 #endregion
 
 #region Perde Vida
+/*
 perde_vida = function()
+
 {
 	
 	if (timer_invencivel > 0) return
@@ -221,6 +226,7 @@ perde_vida = function()
 		instance_destroy()
 	}
 }
+*/
 #endregion
 
 #region State Machine
@@ -368,7 +374,7 @@ state_machine = function()
 			{
 				tempo_avanco = 0
 				estado = "parado"
-				
+				desgrudar_de_inimigo()
 			}
 			if (forca_avanco <= 0)
 			{
@@ -411,4 +417,57 @@ state_machine = function()
 }
 	}
 }
+#endregion
+
+#region Desgruda do Inimigo
+
+desgrudar_de_inimigo = function()
+{
+    var _alvo = instance_place(x, y, obj_papai_inimigos);
+
+    if (_alvo != noone)
+    {
+        var _dir = point_direction(_alvo.x, _alvo.y, x, y);
+
+        var _empurra_x = lengthdir_x(1, _dir);
+        var _empurra_y = lengthdir_y(1, _dir);
+
+        // Empurra até sair da colisão
+        while (place_meeting(x, y, obj_papai_inimigos))
+        {
+            x += _empurra_x;
+            y += _empurra_y;
+        }
+    }
+}
+
+#endregion
+
+#region Desgruda do Mapa
+desgrudar_do_mapa = function()
+{
+    if (!place_meeting(x, y, obj_colidenoanao))
+        return
+
+    var _raio = 1
+
+    while (_raio < 64)
+    {
+        for (var _imbigo = 0; _imbigo < 360; _imbigo += 15)
+        {
+            var _testx = x + lengthdir_x(_raio, _imbigo)
+            var _testy = y + lengthdir_y(_raio, _imbigo)
+
+            if (!place_meeting(_testx, _testy, obj_colidenoanao))
+            {
+                x = _testx
+                y = _testy
+                return
+            }
+        }
+        _raio++
+    }
+}
+
+
 #endregion

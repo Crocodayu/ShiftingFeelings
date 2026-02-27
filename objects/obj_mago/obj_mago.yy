@@ -13,8 +13,8 @@
     "path":"folders/Objetos/Inimigos/Mago.yy",
   },
   "parentObjectId":{
-    "name":"obj_papai_move",
-    "path":"objects/obj_papai_move/obj_papai_move.yy",
+    "name":"obj_papai_inimigos",
+    "path":"objects/obj_papai_inimigos/obj_papai_inimigos.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -40,6 +40,9 @@
     "name":"spr_mago_baixo",
     "path":"sprites/spr_mago_baixo/spr_mago_baixo.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_colisao_mago",
+    "path":"sprites/spr_colisao_mago/spr_colisao_mago.yy",
+  },
   "visible":true,
 }

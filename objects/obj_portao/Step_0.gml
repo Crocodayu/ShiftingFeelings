@@ -25,3 +25,5 @@ else
 {
 	sprite_index = spr_portao_raiva	
 }
+
+show_debug_message(_estado)

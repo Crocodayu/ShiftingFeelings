@@ -9,8 +9,8 @@
   "name":"obj_gota",
   "overriddenProperties":[],
   "parent":{
-    "name":"Obstaculos",
-    "path":"folders/Objetos/Obstaculos.yy",
+    "name":"Outros",
+    "path":"folders/Objetos/Outros.yy",
   },
   "parentObjectId":null,
   "persistent":false,
