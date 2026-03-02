@@ -1,1 +1,0 @@
-global.destino = rm_raiva1

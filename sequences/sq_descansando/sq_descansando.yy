@@ -42,8 +42,8 @@
   },
   "name":"sq_descansando",
   "parent":{
-    "name":"Sequências",
-    "path":"folders/Sequências.yy",
+    "name":"Descanso",
+    "path":"folders/Sequências/Descanso.yy",
   },
   "playback":0,
   "playbackSpeed":60.0,

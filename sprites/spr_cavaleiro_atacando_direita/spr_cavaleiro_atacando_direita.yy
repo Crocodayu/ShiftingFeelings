@@ -3,8 +3,8 @@
   "%Name":"spr_cavaleiro_atacando_direita",
   "bboxMode":0,
   "bbox_bottom":23,
-  "bbox_left":0,
-  "bbox_right":44,
+  "bbox_left":6,
+  "bbox_right":43,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,21 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"b334bf51-c85c-4736-bee8-7314be5729b7","name":"b334bf51-c85c-4736-bee8-7314be5729b7","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"d12d0fac-c104-4e97-9bbf-e649ce106198","name":"d12d0fac-c104-4e97-9bbf-e649ce106198","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"dd0f9c42-98fa-453e-a4ad-d15e6d81eaa7","name":"dd0f9c42-98fa-453e-a4ad-d15e6d81eaa7","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"6671b3f0-9f5c-4c83-8769-54d5e8828721","name":"6671b3f0-9f5c-4c83-8769-54d5e8828721","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"9296aae2-a430-4c62-a646-2df6c165e579","name":"9296aae2-a430-4c62-a646-2df6c165e579","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"8ed8b173-2cf9-41ee-8ddc-5b231a8c16d2","name":"8ed8b173-2cf9-41ee-8ddc-5b231a8c16d2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"8eb9964e-aa30-44fc-9fad-89ac3f03dad6","name":"8eb9964e-aa30-44fc-9fad-89ac3f03dad6","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"581ea9ee-36c3-44c8-a221-9f3ebccd5092","name":"581ea9ee-36c3-44c8-a221-9f3ebccd5092","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"c755528c-086e-4152-8801-6d5c458c3a1f","name":"c755528c-086e-4152-8801-6d5c458c3a1f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":24,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"86179462-7245-48ee-a5a2-fc1409de0220","blendMode":0,"displayName":"default","isLocked":false,"name":"86179462-7245-48ee-a5a2-fc1409de0220","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"b0eabc69-277e-4fce-989f-0f5dbc288baa","blendMode":0,"displayName":"default","isLocked":false,"name":"b0eabc69-277e-4fce-989f-0f5dbc288baa","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_cavaleiro_atacando_direita",
   "nineSlice":null,
@@ -56,7 +49,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":8.0,
+    "length":1.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -66,7 +59,7 @@
     },
     "name":"spr_cavaleiro_atacando_direita",
     "playback":1,
-    "playbackSpeed":30.0,
+    "playbackSpeed":3.0,
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
@@ -76,29 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b334bf51-c85c-4736-bee8-7314be5729b7","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"9700178d-761a-413a-b87a-d6e45f71a352","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d12d0fac-c104-4e97-9bbf-e649ce106198","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"1786bf4c-d92f-45f5-a048-5e9e924329ff","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"dd0f9c42-98fa-453e-a4ad-d15e6d81eaa7","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"d18a883d-4d30-4a28-8786-7a93b4596099","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6671b3f0-9f5c-4c83-8769-54d5e8828721","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"bbc72ae9-11f5-4015-9bd7-d90a318a41df","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9296aae2-a430-4c62-a646-2df6c165e579","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"f7234f03-5e41-40e5-a75b-0cb770853e56","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8ed8b173-2cf9-41ee-8ddc-5b231a8c16d2","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"06b3c08c-cf5c-4e60-9468-bae0a07ba25e","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8eb9964e-aa30-44fc-9fad-89ac3f03dad6","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"e85a0ca5-5042-477e-b8d9-4fac84b0d8f6","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"581ea9ee-36c3-44c8-a221-9f3ebccd5092","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"df9205d2-1af2-4ec1-9dd6-394b852cad05","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c755528c-086e-4152-8801-6d5c458c3a1f","path":"sprites/spr_cavaleiro_atacando_direita/spr_cavaleiro_atacando_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6ae4e8e8-686c-4a12-a936-fb1b1de129f3","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

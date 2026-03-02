@@ -1,12 +1,14 @@
 event_inherited()
 
-
+#region Variáveis
 estado = "parado"
 vidas = 2
-vel = 0
+vel = 0.7
 
 dir_fuga = 0;
 timer_fuga = 0;
+
+disparou = false
 
 timer_invencivel = 0
 tempo_invencivel = 30
@@ -15,16 +17,16 @@ tempo_no_abismo = 0
 limite_abismo = 10
 
 tempo_caindo = 0
-terminou_de_cair = 30
+terminou_de_cair = 120
 
 distancia_ataque = 80
 distancia_fuga = 40
 
-tempo_ataque = 60
+tempo_ataque = random_range(50, 100)
 timer_ataque = 0
 tempo_cooldown = 55
 timer_cooldown = 0
-
+#endregion
 
 
 #region State Machine
@@ -58,7 +60,7 @@ switch (estado)
 
     }
     break;
-	
+
 	case "atacando":
 	{
 	    timer_ataque++;
@@ -67,7 +69,11 @@ switch (estado)
 	    {
 	        var _dir = point_direction(x, y, obj_player.x, obj_player.y)
 	        var _proj = instance_create_layer(x, y, layer, obj_projetil_mago)
-			direcao_ataque = _dir div 90
+			if disparou == false
+			{
+				disparou = true			if global.efeitos_sonoros == true audio_play_sound(snd_sfx_disparo, 1, 0, , , random_range(0.7,1.3))	
+			}
+			direcao_ataque = _dir div  90
 			switch (direcao_ataque)
 			{
 				case 0: sprite_index = spr_mago_atacando_direita; break;
@@ -77,10 +83,14 @@ switch (estado)
 			}
 	        _proj.direction = _dir
 	        _proj.speed = 2
+			_proj.image_angle = _dir + 90
+			_proj.image_xscale = 0.7
+			_proj.image_yscale = 0.7
 	
 	        timer_ataque = 0
 	        timer_cooldown = tempo_cooldown
 	        estado = "cooldown"
+			disparou = false
 		if (tempo_no_abismo >= limite_abismo and estado != "caindo")
 		{
 			estado = "caindo"	
@@ -158,11 +168,37 @@ switch (estado)
 		image_alpha = lerp(image_alpha, 0, 0.02)
 		if (tempo_caindo >= terminou_de_cair)
 		{
+			global.inimigos_mortos[? id_inimigo] = true
 			instance_destroy()	
 		}
 	}
+	break;
+	
+	case "morrendo":
+	{
+		vel = 0
+		switch (direcao)
+        {
+            case 0: sprite_index = spr_mago_morrendo_direita; break;
+            case 1: sprite_index = spr_mago_morrendo_cima; break;
+            case 2: sprite_index = spr_mago_morrendo_esquerda; break;
+            case 3: sprite_index = spr_mago_morrendo_baixo; break;
+        }
+		
+		if (image_index >= image_number-1)
+		{
+			image_speed = 0	
+		}
+		if (inicia_morte == false)
+		{
+			inicia_morte = true
+			image_index = 0
+			alarm[0] = 80		
+		}
+	}
+	}
 }
-}
+
 #endregion
 
 #region	Morrendo

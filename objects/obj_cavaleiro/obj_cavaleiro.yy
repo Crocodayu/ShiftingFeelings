@@ -1,7 +1,11 @@
 {
   "$GMObject":"",
   "%Name":"obj_cavaleiro",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_cavaleiro",
   "overriddenProperties":[],
@@ -9,7 +13,10 @@
     "name":"Cavaleiro",
     "path":"folders/Objetos/Inimigos/Cavaleiro.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_papai_inimigos",
+    "path":"objects/obj_papai_inimigos/obj_papai_inimigos.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -31,6 +38,9 @@
     "name":"spr_cavaleiro_baixo",
     "path":"sprites/spr_cavaleiro_baixo/spr_cavaleiro_baixo.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_cavaleiro_hb",
+    "path":"sprites/spr_cavaleiro_hb/spr_cavaleiro_hb.yy",
+  },
   "visible":true,
 }

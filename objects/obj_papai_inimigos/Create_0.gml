@@ -1,4 +1,4 @@
-vidas = 3;
+inicia_morte = false
 
 timer_invencivel = 0;
 tempo_invencivel = 20;
@@ -74,7 +74,7 @@ perde_vida = function(_dir_origem)
 	tomei_dano = 5
 
     vidas --
-     
+     screenshake(10)
     timer_invencivel = tempo_invencivel
 	
 	if (estado != "caindo")
@@ -84,10 +84,9 @@ perde_vida = function(_dir_origem)
 		knockback_y = lengthdir_y(knockback_forca, _dir);
 	}
 	
-    if (vidas <= 0)
+    if (vidas < 1)
     {
-		global.inimigos_mortos[? id_inimigo] = true;
-        instance_destroy();
+		estado = "morrendo"
     }
 }
 #endregion

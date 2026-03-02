@@ -1,3 +1,5 @@
+
+
 if (tomei_dano > 0) tomei_dano --
 if (knockback_x != 0 || knockback_y != 0)
 {

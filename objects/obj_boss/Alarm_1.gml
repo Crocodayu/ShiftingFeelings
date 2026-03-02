@@ -1,0 +1,1 @@
+layer_sequence_create("Sequence", 0, 0, sq_player_vai_para_boss)

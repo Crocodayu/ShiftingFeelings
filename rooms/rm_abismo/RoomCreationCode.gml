@@ -1,0 +1,1 @@
+obj_player.pode_trocar = false

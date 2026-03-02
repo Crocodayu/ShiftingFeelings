@@ -18,6 +18,7 @@
     {"$GMSpriteFrame":"v1","%Name":"71d1b12a-8b34-475b-9053-047d5a4467e1","name":"71d1b12a-8b34-475b-9053-047d5a4467e1","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"07e385e2-dcc2-4913-9ddd-535ef8b301ee","name":"07e385e2-dcc2-4913-9ddd-535ef8b301ee","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"c57b234f-4666-4b24-8c2c-9d6b8884eb2a","name":"c57b234f-4666-4b24-8c2c-9d6b8884eb2a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"c818dd8d-0975-4684-9d0f-abd0cd85ad00","name":"c818dd8d-0975-4684-9d0f-abd0cd85ad00","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -54,7 +55,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":6.0,
+    "length":7.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -64,7 +65,7 @@
     },
     "name":"spr_cavaleiro_morrendo_direita",
     "playback":1,
-    "playbackSpeed":30.0,
+    "playbackSpeed":5.0,
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
@@ -91,6 +92,9 @@
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c57b234f-4666-4b24-8c2c-9d6b8884eb2a","path":"sprites/spr_cavaleiro_morrendo_direita/spr_cavaleiro_morrendo_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"3422f054-141b-4c05-ab23-b60ec78a155c","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c818dd8d-0975-4684-9d0f-abd0cd85ad00","path":"sprites/spr_cavaleiro_morrendo_direita/spr_cavaleiro_morrendo_direita.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"53a34f27-635c-4c73-853a-95291b00d7e6","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

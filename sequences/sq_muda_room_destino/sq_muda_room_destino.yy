@@ -23,17 +23,17 @@
     "Keyframes":[
       {"$Keyframe<MomentsEventKeyframe>":"","Channels":{
           "0":{"$MomentsEventKeyframe":"","Events":[
-              "muda_room_transicao_destino",
+              "muda_room_endgame",
             ],"resourceType":"MomentsEventKeyframe","resourceVersion":"2.0",},
-        },"Disabled":false,"id":"49f09b0d-3d58-4485-b560-4a0283d9b9c1","IsCreationKey":false,"Key":119.9999,"Length":1.0,"resourceType":"Keyframe<MomentsEventKeyframe>","resourceVersion":"2.0","Stretch":false,},
+        },"Disabled":false,"id":"174bc1c1-ceea-4cf7-b866-f63a3f4ef88a","IsCreationKey":false,"Key":119.9999,"Length":1.0,"resourceType":"Keyframe<MomentsEventKeyframe>","resourceVersion":"2.0","Stretch":false,},
     ],
     "resourceType":"KeyframeStore<MomentsEventKeyframe>",
     "resourceVersion":"2.0",
   },
   "name":"sq_muda_room_destino",
   "parent":{
-    "name":"Sequências",
-    "path":"folders/Sequências.yy",
+    "name":"Muda Rooms",
+    "path":"folders/Sequências/Muda Rooms.yy",
   },
   "playback":0,
   "playbackSpeed":60.0,

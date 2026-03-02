@@ -8,7 +8,6 @@
   "instanceCreationOrder":[
     {"name":"inst_1B1DE571","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_1A1D0AD1","path":"rooms/rm_neutro1/rm_neutro1.yy",},
-    {"name":"inst_4A617503","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_7DD46304","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_70BA594C","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_1FFCEE19","path":"rooms/rm_neutro1/rm_neutro1.yy",},
@@ -50,18 +49,18 @@
     {"name":"inst_46AEFB6A","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_776AC7F7","path":"rooms/rm_neutro1/rm_neutro1.yy",},
     {"name":"inst_7B017983","path":"rooms/rm_neutro1/rm_neutro1.yy",},
-    {"name":"inst_5291CC69","path":"rooms/rm_neutro1/rm_neutro1.yy",},
-    {"name":"inst_322EC881","path":"rooms/rm_neutro1/rm_neutro1.yy",},
+    {"name":"inst_3989CF4E","path":"rooms/rm_neutro1/rm_neutro1.yy",},
   ],
   "isDnd":false,
   "layers":[
-    {"$GMREffectLayer":"","%Name":"FX","depth":-1200,"effectEnabled":true,"effectType":"_filter_vignette","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"FX","properties":[
+    {"$GMREffectLayer":"","%Name":"FX","depth":-1300,"effectEnabled":true,"effectType":"_filter_vignette","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"FX","properties":[
         {"name":"g_VignetteEdges","type":0,"value":"0.8",},
         {"name":"g_VignetteEdges","type":0,"value":"1.25",},
         {"name":"g_VignetteSharpness","type":0,"value":"8",},
         {"name":"g_VignetteTexture","type":2,"value":"_filter_vignette_texture",},
       ],"resourceType":"GMREffectLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
-    {"$GMRAssetLayer":"","%Name":"Sequence","assets":[],"depth":-1100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Sequence","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
+    {"$GMRAssetLayer":"","%Name":"Sequence","assets":[],"depth":-1200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Sequence","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
+    {"$GMRInstanceLayer":"","%Name":"Texto","depth":-1100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Texto","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_Por_Cima","depth":-1000,"effectEnabled":true,"effectType":"none","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_Por_Cima","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":60,"SerialiseWidth":48,"TileCompressedData":[
           -79,-2147483648,2,130,131,-15,-2147483648,5,75,76,77,136,137,-25,-2147483648,3,147,148,149,-15,-2147483648,
           5,93,94,95,154,155,-17,-2147483648,4,91,92,93,94,-4,-2147483648,3,165,166,167,-11,-2147483648,9,90,91,
@@ -69,10 +68,10 @@
           110,111,129,130,131,190,191,-16,-2147483648,6,126,127,128,129,130,131,-17,-2147483648,7,126,127,128,
           129,147,148,149,-18,-2147483648,6,144,145,146,147,148,149,-17,-2147483648,8,144,145,146,147,99,116,131,
           83,-17,-2147483648,6,162,163,-2147483648,-2147483648,166,167,-17,-2147483648,8,162,163,164,91,98,99,
-          149,101,-41,-2147483648,7,96,97,98,116,117,118,119,-28,-2147483648,1,154,-12,-2147483648,7,114,115,116,
-          134,135,136,137,-28,-2147483648,1,172,-12,-2147483648,7,132,133,127,152,153,154,155,-41,-2147483648,
-          7,96,97,111,170,171,172,173,-40,-2147483648,7,72,114,115,146,117,118,131,-18,-2147483648,6,78,79,80,
-          81,82,83,-17,-2147483648,7,90,91,92,93,135,136,137,-18,-2147483648,6,96,97,98,99,100,101,-5,-2147483648,
+          149,101,-41,-2147483648,7,96,97,98,116,117,118,119,-28,-2147483648,1,0,-12,-2147483648,7,114,115,116,
+          134,135,136,137,-28,-2147483648,1,0,-12,-2147483648,7,132,133,127,152,153,154,155,-41,-2147483648,7,
+          96,97,111,170,171,172,173,-40,-2147483648,7,72,114,115,146,117,118,131,-18,-2147483648,6,78,79,80,81,
+          82,83,-17,-2147483648,7,90,91,92,93,135,136,137,-18,-2147483648,6,96,97,98,99,100,101,-5,-2147483648,
           -3,0,-9,-2147483648,7,108,109,110,111,153,154,155,-18,-2147483648,6,114,115,116,117,118,119,-5,-2147483648,
           -3,0,-9,-2147483648,7,126,127,128,129,171,172,173,-18,-2147483648,6,132,133,134,135,136,137,-5,-2147483648,
           -3,0,-9,-2147483648,8,144,145,146,147,94,98,75,76,-4,-2147483648,19,72,73,74,75,118,119,78,79,80,81,
@@ -103,15 +102,11 @@
           111,91,92,93,94,110,111,109,110,111,112,-37,-2147483648,12,130,109,110,111,112,93,94,127,128,129,173,
           75,-341,-2147483648,
         ],"TileDataFormat":1,},"tilesetId":{"name":"ts_neutro","path":"tilesets/ts_neutro/ts_neutro.yy",},"userdefinedDepth":true,"visible":true,"x":0,"y":0,},
-    {"$GMRInstanceLayer":"","%Name":"Player","depth":0,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_4A617503","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_4A617503","objectId":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":290.0,"y":379.0,},
-        {"$GMRInstance":"v4","%Name":"inst_322EC881","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_322EC881","objectId":{"name":"obj_pilha_de_feno","path":"objects/obj_pilha_de_feno/obj_pilha_de_feno.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":288.0,"y":304.0,},
-      ],"layers":[],"name":"Player","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
-    {"$GMRInstanceLayer":"","%Name":"Inimigos","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_5291CC69","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5291CC69","objectId":{"name":"obj_mago","path":"objects/obj_mago/obj_mago.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":288.0,"y":128.0,},
-      ],"layers":[],"name":"Inimigos","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
+    {"$GMRInstanceLayer":"","%Name":"Player","depth":0,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Player","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
+    {"$GMRInstanceLayer":"","%Name":"Inimigos","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Inimigos","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Controllers","depth":200,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_1B1DE571","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1B1DE571","objectId":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":1.4625957,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":464.0,},
+        {"$GMRInstance":"v4","%Name":"inst_1B1DE571","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1B1DE571","objectId":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":1.4625957,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":464.0,},
+        {"$GMRInstance":"v4","%Name":"inst_3989CF4E","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3989CF4E","objectId":{"name":"obj_screenshake","path":"objects/obj_screenshake/obj_screenshake.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":16.0,"y":464.0,},
       ],"layers":[],"name":"Controllers","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Abismo_Colisao","depth":300,"effectEnabled":true,"effectType":null,"gridX":8,"gridY":8,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_4F148B4","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_4F148B4","objectId":{"name":"obj_abismo","path":"objects/obj_abismo/obj_abismo.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":12.0,"scaleY":0.625,"x":288.0,"y":249.0,},

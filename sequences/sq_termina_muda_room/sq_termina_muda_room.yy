@@ -32,8 +32,8 @@
   },
   "name":"sq_termina_muda_room",
   "parent":{
-    "name":"Sequências",
-    "path":"folders/Sequências.yy",
+    "name":"Muda Rooms",
+    "path":"folders/Sequências/Muda Rooms.yy",
   },
   "playback":0,
   "playbackSpeed":60.0,

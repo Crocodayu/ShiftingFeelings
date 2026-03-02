@@ -3,8 +3,8 @@
   "%Name":"spr_cavaleiro_atacando_esquerda",
   "bboxMode":0,
   "bbox_bottom":23,
-  "bbox_left":3,
-  "bbox_right":47,
+  "bbox_left":4,
+  "bbox_right":41,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,7 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"6dda0d56-3513-4a9a-9838-aa9d17537d63","name":"6dda0d56-3513-4a9a-9838-aa9d17537d63","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"6fabb4a4-8fd0-4046-8e72-2dddd11749a2","name":"6fabb4a4-8fd0-4046-8e72-2dddd11749a2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"8198f488-8b12-4dca-a893-433ef3830348","name":"8198f488-8b12-4dca-a893-433ef3830348","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"2ec3a02c-1567-44c8-b51a-1f57c31d3afb","name":"2ec3a02c-1567-44c8-b51a-1f57c31d3afb","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"40f5464e-ce62-43bf-856b-fc5554cd0693","name":"40f5464e-ce62-43bf-856b-fc5554cd0693","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"1f83b4ff-470b-4285-8886-87ad84154f3f","name":"1f83b4ff-470b-4285-8886-87ad84154f3f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"ffac24c5-31d9-488f-a3ea-a30f388f69f4","name":"ffac24c5-31d9-488f-a3ea-a30f388f69f4","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"56ba801d-ac2c-4d57-a4e5-7cd4ca96a03c","name":"56ba801d-ac2c-4d57-a4e5-7cd4ca96a03c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -56,7 +49,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":8.0,
+    "length":1.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -66,7 +59,7 @@
     },
     "name":"spr_cavaleiro_atacando_esquerda",
     "playback":1,
-    "playbackSpeed":30.0,
+    "playbackSpeed":3.0,
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
@@ -76,29 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6dda0d56-3513-4a9a-9838-aa9d17537d63","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"6694cd7a-0afd-4a6c-82c9-1403acefaff0","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6fabb4a4-8fd0-4046-8e72-2dddd11749a2","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"6bbc815c-65a5-4b84-8f8f-93e07a44b5b6","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8198f488-8b12-4dca-a893-433ef3830348","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"d5f6f9bd-8bab-40f6-9817-283f8ab3697e","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2ec3a02c-1567-44c8-b51a-1f57c31d3afb","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"187c0212-8c2a-4b63-9c44-8d3748ef4563","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"40f5464e-ce62-43bf-856b-fc5554cd0693","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"e6998f2b-461e-41e5-94d8-24a7601e9bdb","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1f83b4ff-470b-4285-8886-87ad84154f3f","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"5505a950-8087-4c1d-9a79-854e95571f36","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"ffac24c5-31d9-488f-a3ea-a30f388f69f4","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"0986c9e3-653d-4a05-92fe-8c641adc1abd","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"56ba801d-ac2c-4d57-a4e5-7cd4ca96a03c","path":"sprites/spr_cavaleiro_atacando_esquerda/spr_cavaleiro_atacando_esquerda.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"1997ad10-68fb-44d3-a34f-c70b47e27b8e","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"5505a950-8087-4c1d-9a79-854e95571f36","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -37,5 +37,5 @@
     "path":"sprites/spr_muda_room/spr_muda_room.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

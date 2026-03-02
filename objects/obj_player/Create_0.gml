@@ -2,19 +2,28 @@ event_inherited()
 
 velh = 0
 velv = 0
-
+boss_perdeu = false
+tipo_cutscene = "nenhuma"
 estado = "parado"
 vel = 1
 direcao = 0
 vidas = 5
 destino = rm_tristeza1
 
+tocou = false
+
+dashou = false
+atacou = false
+
+pode_trocar = false
 tempo_caindo = 0
 terminou_de_cair = 120
 
+inicia_morte = false
+
 pode_avancar = true
 avancar = true
-forca_avanco = 5
+forca_avanco = 4
 delay_avanco = 30
 dist_avanco = 10
 tempo_avanco = 0
@@ -28,23 +37,60 @@ tempo_invencivel = 30
 ponto_seguro_x = x
 ponto_seguro_y = y
 
+em_cutscene = false;
+cutscene_alvo_x = x;
+cutscene_alvo_y = y;
+vel_cutscene = 0.1;
+
+dialogo_inicial = global.ja_salvou
+
+if (!global.ja_salvou)
+{
+    tipo_cutscene = "levantando";
+    image_index = 0;
+}
+
+iniciar_queda_final = function()
+{
+				image_angle += 3
+			image_xscale = lerp(image_xscale, 0, 0.01)
+			image_yscale = lerp(image_yscale, 0, 0.01)
+			image_alpha = lerp(image_alpha, 0, 0.03)
+			
+			alarm[2] = 120
+}
 
 #region Troca Sentimento
 troca_sentimento = function()
 {
-    if (keyboard_check_pressed(ord("F")))
-    {
-        if (global.sentimento == "neutro" or global.sentimento == "tristeza")
-        {
-            room_goto(global.destino)
-            global.sentimento = "raiva"
-        }
-        else
-        {
-            room_goto(global.destino)
-            global.sentimento = "tristeza"
-        }
-    }
+	if (pode_trocar == true)
+	{
+		if (global.transicao = false)
+		{
+		    if (keyboard_check_pressed(ord("F")))
+		    {
+					if global.efeitos_sonoros == true audio_play_sound(snd_sfx_troca_sentimento, 1, 0, , , random_range(0.8,1.2))
+		        if (global.sentimento == "neutro")
+		        {
+					layer_sequence_create("Sequence", camera_get_view_x(view_camera[0]), camera_get_view_y(view_camera[0]), sq_inicia_neutro)
+		
+					global.transicao = true
+		        }
+		        if (global.sentimento == "raiva")
+		        {
+		            layer_sequence_create("Sequence", camera_get_view_x(view_camera[0]), camera_get_view_y(view_camera[0]), sq_inicia_raiva)
+		
+					global.transicao = true
+		        }
+				if (global.sentimento == "tristeza")
+				{
+					layer_sequence_create("Sequence", camera_get_view_x(view_camera[0]), camera_get_view_y(view_camera[0]), sq_inicia_tristeza)	
+		
+					global.transicao = true
+				}
+		    }
+		}
+	}
 }
 #endregion
 
@@ -107,28 +153,7 @@ controla_player = function()
 
 }
 
-/*
-if (place_meeting(x + velh, y, obj_colidenoanao))
-{
-    while (!place_meeting(x + sign(velh), y, obj_colidenoanao))
-    {
-        x += sign(velh)
-    }
-    velh = 0
-}
-x += velh
 
-if (place_meeting(x, y + velv, obj_colidenoanao))
-{
-    while (!place_meeting(x, y + sign(velv), obj_colidenoanao))
-    {
-        x += sign(velv)
-    }
-    velv = 0
-}
-y += velv
-}
-*/
 #endregion
 
 #region Colisão do Avanço
@@ -192,6 +217,7 @@ move_com_colisao = function(_velh, _velv)
 #endregion
 
 #region Desenha HP
+
 desenha_icone = function(_sprite = spr_gota, _quantidade, y, _x_scale, _y_scale)
 {
     var _gui_height = display_get_gui_height()
@@ -203,30 +229,7 @@ desenha_icone = function(_sprite = spr_gota, _quantidade, y, _x_scale, _y_scale)
         _x_sprite += 40
     }
 }
-#endregion
 
-#region Perde Vida
-/*
-perde_vida = function()
-
-{
-	
-	if (timer_invencivel > 0) return
-	
-	if (vidas > 1)
-	{	
-		vidas --	
-		
-		timer_invencivel = tempo_invencivel
-		
-	}
-	else
-	{
-		instance_destroy(obj_camera)
-		instance_destroy()
-	}
-}
-*/
 #endregion
 
 #region State Machine
@@ -311,6 +314,7 @@ state_machine = function()
                 estado = "atacando"
 				instance_create_layer(x, y, layer, obj_espadada)
                 image_index = 0
+				
             }
 
             if (avanco and pode_avancar and avancar)
@@ -332,6 +336,11 @@ state_machine = function()
         {
             velv = 0
             velh = 0
+			if atacou = false
+			{
+			if global.efeitos_sonoros == true 	audio_play_sound(snd_sfx_corte, 1, 0, , , random_range(0.7,1.3))
+				atacou = true
+			}
 
             var _sprite = spr_ataque_baixo
 
@@ -348,6 +357,7 @@ state_machine = function()
             if (image_index >= image_number - 2)
             {
                 estado = "parado"
+				atacou  = false
             }
         }
         break;
@@ -357,7 +367,11 @@ state_machine = function()
         {
             velh = lengthdir_x(forca_avanco, avanco_dir)
             velv = lengthdir_y(forca_avanco, avanco_dir)
-
+			if dashou == false
+			{
+			if global.efeitos_sonoros == true audio_play_sound(snd_sfx_dash, 1, 0, , , random_range(0.9,1.1))
+			dashou = true
+			}
 			var _sprite = spr_player_avancando_baixo
 
             switch (avanco_dir div 90)
@@ -372,6 +386,7 @@ state_machine = function()
 			tempo_avanco ++
 			if (tempo_avanco >= dist_avanco)
 			{
+				dashou = false
 				tempo_avanco = 0
 				estado = "parado"
 				desgrudar_de_inimigo()
@@ -381,9 +396,11 @@ state_machine = function()
 			    if (place_meeting(x, y, obj_abismo))
 			    {
 			        estado = "caindo"
+					dashou = false
 			    }
 			    else
 			    {
+					dashou = false
 			        estado = "parado"
 			    }
 			}
@@ -396,31 +413,69 @@ state_machine = function()
 		{
 			velh = 0
 			velv = 0
-			tempo_caindo ++
+			if (vidas > 0)
+			{
+			
+				tempo_caindo ++
+			}
 			image_angle += 3
 			image_xscale = lerp(image_xscale, 0, 0.01)
 			image_yscale = lerp(image_yscale, 0, 0.01)
-			image_alpha = lerp(image_alpha, 0, 0.02)
+			image_alpha = lerp(image_alpha, 0, 0.03)
 			
 		    if (tempo_caindo >= terminou_de_cair)
 		    {
 		        perde_vida()
-		        x = ponto_seguro_x
-		        y = ponto_seguro_y
+				screenshake(20)
+				if (vidas > 0)
+				{
+					x = ponto_seguro_x
+					y = ponto_seguro_y
+				}
 		        estado = "parado"
 				tempo_caindo = 0
 				image_angle = 0
 				image_xscale = 1
 				image_yscale = 1
-				image_alpha = 1
+				if (vidas > 0)
+				{
+					image_alpha = 1
+				}
 		    }
 		}
 		break;
 				
+		case "morrendo":
+		{
+			global.pausado = true
+			velh = 0
+			velv = 0
+			switch (direcao)
+            {
+                case 0: _sprite = spr_player_morrendo_direita; break;
+                case 1: _sprite = spr_player_morrendo_cima; break;
+                case 2: _sprite = spr_player_morrendo_esquerda; break;
+                case 3: _sprite = spr_player_morrendo_baixo; break;
+            }
+
+
+            sprite_index = _sprite
+			if (image_index >= image_number-1)
+			{
+				image_speed = 0	
+			}
+			if (inicia_morte == false)
+			{
+				inicia_morte = true
+				
+				alarm[1] = 80		
 			}
 		}
-	}
-}
+		break;
+			}
+		}
+	
+
 #endregion
 
 #region Desgruda do Inimigo
@@ -450,26 +505,32 @@ desgrudar_de_inimigo = function()
 #region Desgruda do Mapa
 desgrudar_do_mapa = function()
 {
-    if (!place_meeting(x, y, obj_colidenoanao))
-        return
+    var _col = instance_place(x, y, obj_colidenoanao);
 
-    var _raio = 1
+    if (_col == noone)
+        return;
+
+    // se for portão aberto, ignora
+    if (_col.object_index == obj_portao and obj_portao.image_index = 1)
+        return;
+
+    var _raio = 1;
 
     while (_raio < 64)
     {
-        for (var _imbigo = 0; _imbigo < 360; _imbigo += 15)
+        for (var _ang = 0; _ang < 360; _ang += 15)
         {
-            var _testx = x + lengthdir_x(_raio, _imbigo)
-            var _testy = y + lengthdir_y(_raio, _imbigo)
+            var _testx = x + lengthdir_x(_raio, _ang);
+            var _testy = y + lengthdir_y(_raio, _ang);
 
             if (!place_meeting(_testx, _testy, obj_colidenoanao))
             {
-                x = _testx
-                y = _testy
-                return
+                x = _testx;
+                y = _testy;
+                return;
             }
         }
-        _raio++
+        _raio++;
     }
 }
 

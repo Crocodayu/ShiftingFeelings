@@ -23,7 +23,7 @@
   ],
   "name":"spr_boss_cima",
   "nineSlice":null,
-  "origin":4,
+  "origin":7,
   "parent":{
     "name":"Parado",
     "path":"folders/Sprites/Inimigos/Boss/Parado.yy",
@@ -76,7 +76,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":16,
-    "yorigin":16,
+    "yorigin":32,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

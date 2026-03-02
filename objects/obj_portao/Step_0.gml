@@ -5,6 +5,7 @@ switch(id_porta)
     case "porta1": _estado = global.bloqueado_porta1; break;
     case "porta2": _estado = global.bloqueado_porta2; break;
     case "porta3": _estado = global.bloqueado_porta3; break;
+    case "porta4": _estado = global.bloqueado_porta4; break;
 }
 
 bloqueado = _estado;
@@ -26,4 +27,4 @@ else
 	sprite_index = spr_portao_raiva	
 }
 
-show_debug_message(_estado)
+show_debug_message(global.bloqueado_porta1)
